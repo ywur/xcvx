@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora — Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #05070f;
+            color: #e1e1e4;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Night Sky Background */
+        .sky {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #05070f 0%, #151628 50%, #201a2b 82%, #372121 100%);
+            z-index: -2;
+        }
+
+        /* Stars */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Pine Tree Silhouettes */
+        .trees {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            z-index: -1;
+            pointer-events: none;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+        }
+
+        .tree {
+            background: #05050a;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            opacity: 0.95;
+        }
+
+        /* Main Form Container */
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            z-index: 10;
+            text-align: center;
+        }
+
+        /* Logo */
+        .logo {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 50px;
+            border: 3px solid #fff;
+            transform: rotate(45deg);
+            position: relative;
+        }
+        .logo::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 16px;
+            height: 16px;
+            border: 2px solid #fff;
+        }
+
+        /* Input Fields */
+        .input-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            position: relative;
+            border-bottom: 2px solid #e1e1e4;
+            padding-bottom: 8px;
+        }
+
+        .input-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            fill: none;
+            stroke: #e1e1e4;
+            stroke-width: 2;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #e1e1e4;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .input-group input::placeholder {
+            color: #e1e1e4;
+            opacity: 0.7;
+            font-weight: 600;
+        }
+
+        /* Login Button */
+        .btn-login {
+            background-color: #272770;
+            color: #e1e1e4;
+            border: none;
+            padding: 10px 35px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: background 0.3s, transform 0.1s;
+            margin-top: 30px;
+        }
+
+        .btn-login:hover {
+            background-color: #3b3b99;
+        }
+
+        .btn-login:active {
+            transform: scale(0.98);
+        }
+
+        /* Switch between Login and Signup */
+        .switch-mode {
+            margin-top: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #e1e1e4;
+            cursor: pointer;
+            background: none;
+            border: none;
+            text-decoration: underline;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .switch-mode:hover {
+            opacity: 1;
+        }
+
+        /* Error / Success Message */
+        .message {
+            margin-top: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            min-height: 20px;
+            color: #ff6b6b;
+        }
+
+        .message.success {
+            color: #4ac98b;
+        }
+
+        /* Dashboard View (Hidden Initially) */
+        .dashboard {
+            display: none;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            background: rgba(10, 12, 25, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+        }
+
+        .dashboard h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .dashboard p {
+            color: #a0a8c0;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .dashboard .status {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(74, 201, 139, 0.15);
+            color: #4ac98b;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .dashboard .logout-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #7c6cff;
+            border: none;
+            color: #fff;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .dashboard .logout-btn:hover {
+            background: #6956e6;
+        }
+
+        .dashboard .admin-link {
+            margin-top: 15px;
+            display: inline-block;
+            color: #48beff;
+            font-size: 13px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Night Sky Background -->
+    <div class="sky"></div>
+    <div class="stars" id="stars"></div>
+    <div class="trees" id="trees"></div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- LOGIN / SIGNUP FORM -->
+        <div class="container" id="auth-container">
+            <div class="logo"></div>
+
+            <form id="auth-form">
+                <div class="input-group">
+                    <svg class="input-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+                    </svg>
+                    <input type="text" id="username" placeholder="Username" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <svg class="input-icon" viewBox="0 0 24 24">
+                        <rect x="5" y="11" width="14" height="10" rx="2"/>
+                        <path d="M8 11V7a4 4 0 018 0v4"/>
+                    </svg>
+                    <input type="password" id="key" placeholder="Key" required>
+                </div>
+
+                <div id="signup-extra" style="display:none;">
+                    <div class="input-group">
+                        <svg class="input-icon" viewBox="0 0 24 24">
+                            <rect x="5" y="11" width="14" height="10" rx="2"/>
+                            <path d="M8 11V7a4 4 0 018 0v4"/>
+                        </svg>
+                        <input type="password" id="confirm-key" placeholder="Confirm Key">
+                    </div>
+                </div>
+
+                <div class="message" id="message"></div>
+
+                <button type="submit" class="btn-login" id="submit-btn">Login</button>
+            </form>
+
+            <button class="switch-mode" id="switch-mode">Sign Up</button>
+        </div>
+
+        <!-- DASHBOARD (AFTER LOGIN) -->
+        <div class="dashboard" id="dashboard">
+            <div class="status">ACCESS GRANTED</div>
+            <h1 id="welcome-text">Welcome!</h1>
+            <p>You have successfully authenticated with your key.</p>
+            <button class="logout-btn" id="logout-btn">Logout</button>
+            <a href="admin.html" class="admin-link">Go to Admin Panel →</a>
+        </div>
+    </div>
+
+    <script>
+        // --- Generate Stars ---
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 420; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() < 0.93 ? 1 : 2;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 92}%`;
+            star.style.opacity = Math.random() * 0.5 + 0.3;
+            star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            starsContainer.appendChild(star);
+        }
+
+        // --- Generate Pine Trees ---
+        const treesContainer = document.getElementById('trees');
+        const treeData = [
+            { left: 5, height: 45, width: 8 }, { left: 12, height: 55, width: 10 },
+            { left: 20, height: 50, width: 9 }, { left: 28, height: 40, width: 7 },
+            { left: 35, height: 35, width: 6 }, { left: 45, height: 30, width: 5 },
+            { left: 55, height: 35, width: 6 }, { left: 65, height: 40, width: 7 },
+            { left: 75, height: 50, width: 9 }, { left: 85, height: 65, width: 12 },
+            { left: 95, height: 70, width: 13 }
+        ];
+        treeData.forEach(t => {
+            const tree = document.createElement('div');
+            tree.classList.add('tree');
+            tree.style.position = 'absolute';
+            tree.style.left = `${t.left}%`;
+            tree.style.bottom = '0';
+            tree.style.height = `${t.height}%`;
+            tree.style.width = `${t.width}%`;
+            treesContainer.appendChild(tree);
+        });
+
+        // --- Auth Logic ---
+        const authContainer = document.getElementById('auth-container');
+        const dashboard = document.getElementById('dashboard');
+        const authForm = document.getElementById('auth-form');
+        const usernameInput = document.getElementById('username');
+        const keyInput = document.getElementById('key');
+        const confirmKeyInput = document.getElementById('confirm-key');
+        const signupExtra = document.getElementById('signup-extra');
+        const submitBtn = document.getElementById('submit-btn');
+        const switchModeBtn = document.getElementById('switch-mode');
+        const messageEl = document.getElementById('message');
+        const welcomeText = document.getElementById('welcome-text');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        let isSignup = false;
+
+        // Initialize default admin key if not present
+        if (!localStorage.getItem('aurora_users')) {
+            localStorage.setItem('aurora_users', JSON.stringify({}));
+        }
+        if (!localStorage.getItem('aurora_keys')) {
+            // Default valid key: "ADMIN-2024"
+            localStorage.setItem('aurora_keys', JSON.stringify({
+                "ADMIN-2024": { used: false, admin: true }
+            }));
+        }
+        if (!localStorage.getItem('aurora_logged_in')) {
+            localStorage.setItem('aurora_logged_in', 'false');
+        }
+
+        // Check if already logged in
+        if (localStorage.getItem('aurora_logged_in') === 'true') {
+            const currentUser = localStorage.getItem('aurora_current_user');
+            showDashboard(currentUser);
+        }
+
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('aurora_users') || '{}');
+        }
+        function getKeys() {
+            return JSON.parse(localStorage.getItem('aurora_keys') || '{}');
+        }
+        function saveUsers(users) {
+            localStorage.setItem('aurora_users', JSON.stringify(users));
+        }
+        function saveKeys(keys) {
+            localStorage.setItem('aurora_keys', JSON.stringify(keys));
+        }
+
+        // Toggle Login/Signup
+        switchModeBtn.addEventListener('click', () => {
+            isSignup = !isSignup;
+            signupExtra.style.display = isSignup ? 'block' : 'none';
+            submitBtn.textContent = isSignup ? 'Sign Up' : 'Login';
+            switchModeBtn.textContent = isSignup ? 'Back to Login' : 'Sign Up';
+            messageEl.textContent = '';
+            messageEl.classList.remove('success');
+        });
+
+        // Handle Form Submit
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = usernameInput.value.trim();
+            const key = keyInput.value.trim();
+
+            if (!username || !key) {
+                showMessage('Please fill in all fields.');
+                return;
+            }
+
+            const users = getUsers();
+            const keys = getKeys();
+
+            if (isSignup) {
+                const confirmKey = confirmKeyInput.value.trim();
+                if (key !== confirmKey) {
+                    showMessage('Keys do not match.');
+                    return;
+                }
+                if (users[username]) {
+                    showMessage('Username already taken.');
+                    return;
+                }
+                if (keys[key] && keys[key].used) {
+                    showMessage('This key has already been used.');
+                    return;
+                }
+                // For signup, we require the key to exist in keys and not be used
+                if (!keys[key]) {
+                    showMessage('Invalid key. Ask an admin for a valid key.');
+                    return;
+                }
+                // Register
+                users[username] = { key: key, admin: keys[key].admin || false };
+                saveUsers(users);
+                keys[key].used = true;
+                keys[key].assignedTo = username;
+                saveKeys(keys);
+
+                // Auto-login
+                localStorage.setItem('aurora_logged_in', 'true');
+                localStorage.setItem('aurora_current_user', username);
+                showDashboard(username);
+            } else {
+                // Login
+                if (!users[username]) {
+                    showMessage('User not found. Please sign up.');
+                    return;
+                }
+                if (users[username].key !== key) {
+                    showMessage('Invalid key.');
+                    return;
+                }
+                // Check if the key is valid? (it's associated with the user)
+                localStorage.setItem('aurora_logged_in', 'true');
+                localStorage.setItem('aurora_current_user', username);
+                showDashboard(username);
+            }
+        });
+
+        function showMessage(msg, success = false) {
+            messageEl.textContent = msg;
+            messageEl.classList.toggle('success', success);
+        }
+
+        function showDashboard(username) {
+            authContainer.style.display = 'none';
+            dashboard.style.display = 'block';
+            welcomeText.textContent = `Welcome, ${username}!`;
+        }
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.setItem('aurora_logged_in', 'false');
+            localStorage.removeItem('aurora_current_user');
+            dashboard.style.display = 'none';
+            authContainer.style.display = 'block';
+            messageEl.textContent = '';
+            usernameInput.value = '';
+            keyInput.value = '';
+            confirmKeyInput.value = '';
+        });
+    </script>
+</body>
+</html>
