@@ -23,7 +23,7 @@
             position: relative;
         }
 
-        /* Night Sky Background */
+        /* ===== NIGHT SKY BACKGROUND ===== */
         .sky {
             position: absolute;
             top: 0;
@@ -31,7 +31,13 @@
             width: 100%;
             height: 100%;
             background: linear-gradient(180deg, #05070f 0%, #151628 50%, #201a2b 82%, #372121 100%);
-            z-index: -2;
+            z-index: -3;
+            animation: skyShift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes skyShift {
+            0% { filter: hue-rotate(0deg) brightness(1); }
+            100% { filter: hue-rotate(8deg) brightness(1.05); }
         }
 
         /* Stars */
@@ -41,7 +47,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
+            z-index: -2;
             pointer-events: none;
         }
 
@@ -53,11 +59,74 @@
         }
 
         @keyframes twinkle {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 1; }
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
         }
 
-        /* Pine Tree Silhouettes */
+        /* Nebula patches */
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: -2;
+            pointer-events: none;
+            animation: nebulaDrift 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes nebulaDrift {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.08; }
+            100% { transform: translate(30px, -20px) scale(1.1); opacity: 0.15; }
+        }
+
+        /* Aurora ribbons */
+        .aurora-ribbon {
+            position: absolute;
+            width: 120%;
+            height: 200px;
+            left: -10%;
+            background: linear-gradient(90deg, transparent, rgba(124, 108, 255, 0.15), rgba(72, 190, 255, 0.15), transparent);
+            filter: blur(30px);
+            z-index: -2;
+            pointer-events: none;
+            animation: auroraSway 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraSway {
+            0% { transform: translateX(-5%) skewY(-2deg); opacity: 0.6; }
+            100% { transform: translateX(5%) skewY(2deg); opacity: 1; }
+        }
+
+        /* Shooting star */
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+            box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.6);
+            animation: shoot 3s linear infinite;
+        }
+
+        .shooting-star::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.8), transparent);
+            transform: translateY(-50%);
+        }
+
+        @keyframes shoot {
+            0% { transform: translate(0, 0) rotate(35deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translate(300px, 200px) rotate(35deg); opacity: 0; }
+        }
+
+        /* Pine Trees */
         .trees {
             position: absolute;
             bottom: 0;
@@ -75,15 +144,41 @@
             background: #05050a;
             clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
             opacity: 0.95;
+            transform-origin: bottom;
+            animation: treeSway 6s ease-in-out infinite alternate;
         }
 
-        /* Main Form Container */
-        .container {
+        @keyframes treeSway {
+            0% { transform: skewX(-0.5deg); }
+            100% { transform: skewX(0.5deg); }
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        #main-content {
+            position: relative;
+            z-index: 10;
             width: 100%;
             max-width: 400px;
             padding: 20px;
-            z-index: 10;
+        }
+
+        .container {
+            width: 100%;
             text-align: center;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .container.hidden {
+            opacity: 0;
+            transform: translateY(-20px) scale(0.95);
+            pointer-events: none;
+            position: absolute;
         }
 
         /* Logo */
@@ -94,7 +189,10 @@
             border: 3px solid #fff;
             transform: rotate(45deg);
             position: relative;
+            animation: logoFloat 4s ease-in-out infinite, logoGlow 2s ease-in-out infinite alternate;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
+
         .logo::after {
             content: '';
             position: absolute;
@@ -104,6 +202,26 @@
             width: 16px;
             height: 16px;
             border: 2px solid #fff;
+            animation: innerPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(-8px); }
+        }
+
+        @keyframes logoGlow {
+            0% { box-shadow: 0 0 0px rgba(255,255,255,0); }
+            100% { box-shadow: 0 0 25px rgba(255,255,255,0.5); }
+        }
+
+        @keyframes innerPulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .logo.spin {
+            transform: rotate(405deg) scale(1.2);
         }
 
         /* Input Fields */
@@ -114,6 +232,33 @@
             position: relative;
             border-bottom: 2px solid #e1e1e4;
             padding-bottom: 8px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .input-group:focus-within {
+            border-color: #7c6cff;
+            transform: translateY(-2px);
+        }
+
+        .input-group:focus-within .input-icon {
+            stroke: #7c6cff;
+            transform: scale(1.1);
+        }
+
+        .input-group::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #7c6cff, #48beff);
+            transition: width 0.4s ease, left 0.4s ease;
+        }
+
+        .input-group:focus-within::after {
+            width: 100%;
+            left: 0;
         }
 
         .input-icon {
@@ -123,6 +268,7 @@
             fill: none;
             stroke: #e1e1e4;
             stroke-width: 2;
+            transition: stroke 0.3s, transform 0.3s;
         }
 
         .input-group input {
@@ -135,37 +281,85 @@
             font-weight: 600;
             text-align: center;
             letter-spacing: 1px;
+            transition: color 0.3s;
         }
 
         .input-group input::placeholder {
             color: #e1e1e4;
             opacity: 0.7;
             font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .input-group input:focus::placeholder {
+            opacity: 0.3;
         }
 
         /* Login Button */
         .btn-login {
+            position: relative;
             background-color: #272770;
             color: #e1e1e4;
             border: none;
-            padding: 10px 35px;
+            padding: 12px 40px;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            border-radius: 3px;
-            transition: background 0.3s, transform 0.1s;
+            border-radius: 4px;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
             margin-top: 30px;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-login:hover::before {
+            left: 100%;
         }
 
         .btn-login:hover {
             background-color: #3b3b99;
+            box-shadow: 0 0 20px rgba(124, 108, 255, 0.5);
         }
 
         .btn-login:active {
-            transform: scale(0.98);
+            transform: scale(0.96);
         }
 
-        /* Switch between Login and Signup */
+        .btn-login.loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .btn-login.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 16px;
+            height: 16px;
+            margin: -8px 0 0 -8px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Switch mode */
         .switch-mode {
             margin-top: 30px;
             font-size: 14px;
@@ -176,27 +370,37 @@
             border: none;
             text-decoration: underline;
             opacity: 0.8;
-            transition: opacity 0.3s;
+            transition: opacity 0.3s, color 0.3s, letter-spacing 0.3s;
         }
 
         .switch-mode:hover {
             opacity: 1;
+            color: #7c6cff;
+            letter-spacing: 1px;
         }
 
-        /* Error / Success Message */
+        /* Message */
         .message {
             margin-top: 15px;
             font-size: 13px;
             font-weight: 600;
             min-height: 20px;
             color: #ff6b6b;
+            opacity: 0;
+            transform: translateY(5px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .message.show {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .message.success {
             color: #4ac98b;
         }
 
-        /* Dashboard View (Hidden Initially) */
+        /* ===== DASHBOARD ===== */
         .dashboard {
             display: none;
             text-align: center;
@@ -209,6 +413,7 @@
             backdrop-filter: blur(10px);
             z-index: 10;
             box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         .dashboard h1 {
@@ -232,6 +437,12 @@
             font-size: 12px;
             font-weight: 700;
             margin-bottom: 20px;
+            animation: statusPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(74, 201, 139, 0.3); }
+            50% { box-shadow: 0 0 0 8px rgba(74, 201, 139, 0); }
         }
 
         .dashboard .logout-btn {
@@ -245,11 +456,17 @@
             font-weight: 700;
             cursor: pointer;
             margin-top: 20px;
-            transition: background 0.3s;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
         }
 
         .dashboard .logout-btn:hover {
             background: #6956e6;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 108, 255, 0.4);
+        }
+
+        .dashboard .logout-btn:active {
+            transform: translateY(0) scale(0.98);
         }
 
         .dashboard .admin-link {
@@ -258,21 +475,28 @@
             color: #48beff;
             font-size: 13px;
             text-decoration: none;
+            transition: color 0.3s, letter-spacing 0.3s;
+        }
+
+        .dashboard .admin-link:hover {
+            color: #7c6cff;
+            letter-spacing: 1px;
         }
     </style>
 </head>
 <body>
 
-    <!-- Night Sky Background -->
     <div class="sky"></div>
     <div class="stars" id="stars"></div>
+    <div class="stars" id="nebulas"></div>
+    <div class="stars" id="auroras"></div>
+    <div class="stars" id="shooting-stars"></div>
     <div class="trees" id="trees"></div>
 
-    <!-- Main Content -->
     <div id="main-content">
         <!-- LOGIN / SIGNUP FORM -->
         <div class="container" id="auth-container">
-            <div class="logo"></div>
+            <div class="logo" id="logo"></div>
 
             <form id="auth-form">
                 <div class="input-group">
@@ -309,7 +533,7 @@
             <button class="switch-mode" id="switch-mode">Sign Up</button>
         </div>
 
-        <!-- DASHBOARD (AFTER LOGIN) -->
+        <!-- DASHBOARD -->
         <div class="dashboard" id="dashboard">
             <div class="status">ACCESS GRANTED</div>
             <h1 id="welcome-text">Welcome!</h1>
@@ -320,9 +544,9 @@
     </div>
 
     <script>
-        // --- Generate Stars ---
+        // ===== GENERATE BACKGROUND ELEMENTS =====
         const starsContainer = document.getElementById('stars');
-        for (let i = 0; i < 420; i++) {
+        for (let i = 0; i < 450; i++) {
             const star = document.createElement('div');
             star.classList.add('star');
             const size = Math.random() < 0.93 ? 1 : 2;
@@ -332,20 +556,58 @@
             star.style.top = `${Math.random() * 92}%`;
             star.style.opacity = Math.random() * 0.5 + 0.3;
             star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            star.style.animationDelay = `${Math.random() * 3}s`;
             starsContainer.appendChild(star);
         }
 
-        // --- Generate Pine Trees ---
+        const nebulaContainer = document.getElementById('nebulas');
+        for (let i = 0; i < 12; i++) {
+            const neb = document.createElement('div');
+            neb.classList.add('nebula');
+            const size = Math.random() * 200 + 100;
+            neb.style.width = `${size}px`;
+            neb.style.height = `${size * 0.7}px`;
+            neb.style.left = `${Math.random() * 100}%`;
+            neb.style.top = `${Math.random() * 90}%`;
+            neb.style.background = `radial-gradient(circle, rgba(105, 100, 140, 0.8), transparent 70%)`;
+            neb.style.animationDuration = `${Math.random() * 10 + 10}s`;
+            neb.style.animationDelay = `${Math.random() * 5}s`;
+            nebulaContainer.appendChild(neb);
+        }
+
+        const auroraContainer = document.getElementById('auroras');
+        for (let i = 0; i < 3; i++) {
+            const aur = document.createElement('div');
+            aur.classList.add('aurora-ribbon');
+            aur.style.top = `${20 + i * 20}%`;
+            aur.style.animationDuration = `${Math.random() * 10 + 10}s`;
+            aur.style.animationDelay = `${Math.random() * 3}s`;
+            auroraContainer.appendChild(aur);
+        }
+
+        const shootingContainer = document.getElementById('shooting-stars');
+        function spawnShootingStar() {
+            const s = document.createElement('div');
+            s.classList.add('shooting-star');
+            s.style.left = `${Math.random() * 70}%`;
+            s.style.top = `${Math.random() * 40}%`;
+            s.style.animationDuration = `${Math.random() * 1.5 + 1.5}s`;
+            shootingContainer.appendChild(s);
+            setTimeout(() => s.remove(), 3500);
+        }
+        setInterval(spawnShootingStar, 4000);
+        spawnShootingStar();
+
         const treesContainer = document.getElementById('trees');
         const treeData = [
-            { left: 5, height: 45, width: 8 }, { left: 12, height: 55, width: 10 },
-            { left: 20, height: 50, width: 9 }, { left: 28, height: 40, width: 7 },
-            { left: 35, height: 35, width: 6 }, { left: 45, height: 30, width: 5 },
-            { left: 55, height: 35, width: 6 }, { left: 65, height: 40, width: 7 },
-            { left: 75, height: 50, width: 9 }, { left: 85, height: 65, width: 12 },
-            { left: 95, height: 70, width: 13 }
+            { left: 2, height: 45, width: 8 }, { left: 10, height: 55, width: 10 },
+            { left: 19, height: 50, width: 9 }, { left: 28, height: 40, width: 7 },
+            { left: 36, height: 35, width: 6 }, { left: 45, height: 30, width: 5 },
+            { left: 55, height: 35, width: 6 }, { left: 64, height: 40, width: 7 },
+            { left: 73, height: 50, width: 9 }, { left: 83, height: 65, width: 12 },
+            { left: 92, height: 70, width: 13 }
         ];
-        treeData.forEach(t => {
+        treeData.forEach((t, i) => {
             const tree = document.createElement('div');
             tree.classList.add('tree');
             tree.style.position = 'absolute';
@@ -353,10 +615,11 @@
             tree.style.bottom = '0';
             tree.style.height = `${t.height}%`;
             tree.style.width = `${t.width}%`;
+            tree.style.animationDelay = `${i * 0.3}s`;
             treesContainer.appendChild(tree);
         });
 
-        // --- Auth Logic ---
+        // ===== AUTH LOGIC =====
         const authContainer = document.getElementById('auth-container');
         const dashboard = document.getElementById('dashboard');
         const authForm = document.getElementById('auth-form');
@@ -369,15 +632,14 @@
         const messageEl = document.getElementById('message');
         const welcomeText = document.getElementById('welcome-text');
         const logoutBtn = document.getElementById('logout-btn');
+        const logo = document.getElementById('logo');
 
         let isSignup = false;
 
-        // Initialize default admin key if not present
         if (!localStorage.getItem('aurora_users')) {
             localStorage.setItem('aurora_users', JSON.stringify({}));
         }
         if (!localStorage.getItem('aurora_keys')) {
-            // Default valid key: "ADMIN-2024"
             localStorage.setItem('aurora_keys', JSON.stringify({
                 "ADMIN-2024": { used: false, admin: true }
             }));
@@ -386,36 +648,41 @@
             localStorage.setItem('aurora_logged_in', 'false');
         }
 
-        // Check if already logged in
         if (localStorage.getItem('aurora_logged_in') === 'true') {
             const currentUser = localStorage.getItem('aurora_current_user');
-            showDashboard(currentUser);
+            showDashboard(currentUser, true);
         }
 
-        function getUsers() {
-            return JSON.parse(localStorage.getItem('aurora_users') || '{}');
-        }
-        function getKeys() {
-            return JSON.parse(localStorage.getItem('aurora_keys') || '{}');
-        }
-        function saveUsers(users) {
-            localStorage.setItem('aurora_users', JSON.stringify(users));
-        }
-        function saveKeys(keys) {
-            localStorage.setItem('aurora_keys', JSON.stringify(keys));
+        function getUsers() { return JSON.parse(localStorage.getItem('aurora_users') || '{}'); }
+        function getKeys() { return JSON.parse(localStorage.getItem('aurora_keys') || '{}'); }
+        function saveUsers(users) { localStorage.setItem('aurora_users', JSON.stringify(users)); }
+        function saveKeys(keys) { localStorage.setItem('aurora_keys', JSON.stringify(keys)); }
+
+        function showMessage(msg, success = false) {
+            messageEl.textContent = msg;
+            messageEl.classList.toggle('success', success);
+            messageEl.classList.add('show');
+            if (success) {
+                setTimeout(() => messageEl.classList.remove('show'), 2000);
+            }
         }
 
-        // Toggle Login/Signup
         switchModeBtn.addEventListener('click', () => {
             isSignup = !isSignup;
-            signupExtra.style.display = isSignup ? 'block' : 'none';
-            submitBtn.textContent = isSignup ? 'Sign Up' : 'Login';
-            switchModeBtn.textContent = isSignup ? 'Back to Login' : 'Sign Up';
-            messageEl.textContent = '';
-            messageEl.classList.remove('success');
+            authContainer.style.opacity = '0';
+            authContainer.style.transform = 'translateY(-10px) scale(0.98)';
+            setTimeout(() => {
+                signupExtra.style.display = isSignup ? 'block' : 'none';
+                submitBtn.textContent = isSignup ? 'Sign Up' : 'Login';
+                switchModeBtn.textContent = isSignup ? 'Back to Login' : 'Sign Up';
+                messageEl.classList.remove('show');
+                authContainer.style.opacity = '1';
+                authContainer.style.transform = 'translateY(0) scale(1)';
+            }, 250);
+            logo.classList.add('spin');
+            setTimeout(() => logo.classList.remove('spin'), 600);
         });
 
-        // Handle Form Submit
         authForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const username = usernameInput.value.trim();
@@ -443,24 +710,24 @@
                     showMessage('This key has already been used.');
                     return;
                 }
-                // For signup, we require the key to exist in keys and not be used
                 if (!keys[key]) {
                     showMessage('Invalid key. Ask an admin for a valid key.');
                     return;
                 }
-                // Register
                 users[username] = { key: key, admin: keys[key].admin || false };
                 saveUsers(users);
                 keys[key].used = true;
                 keys[key].assignedTo = username;
                 saveKeys(keys);
 
-                // Auto-login
-                localStorage.setItem('aurora_logged_in', 'true');
-                localStorage.setItem('aurora_current_user', username);
-                showDashboard(username);
+                submitBtn.classList.add('loading');
+                setTimeout(() => {
+                    submitBtn.classList.remove('loading');
+                    localStorage.setItem('aurora_logged_in', 'true');
+                    localStorage.setItem('aurora_current_user', username);
+                    showDashboard(username);
+                }, 800);
             } else {
-                // Login
                 if (!users[username]) {
                     showMessage('User not found. Please sign up.');
                     return;
@@ -469,33 +736,46 @@
                     showMessage('Invalid key.');
                     return;
                 }
-                // Check if the key is valid? (it's associated with the user)
-                localStorage.setItem('aurora_logged_in', 'true');
-                localStorage.setItem('aurora_current_user', username);
-                showDashboard(username);
+                submitBtn.classList.add('loading');
+                setTimeout(() => {
+                    submitBtn.classList.remove('loading');
+                    localStorage.setItem('aurora_logged_in', 'true');
+                    localStorage.setItem('aurora_current_user', username);
+                    showDashboard(username);
+                }, 600);
             }
         });
 
-        function showMessage(msg, success = false) {
-            messageEl.textContent = msg;
-            messageEl.classList.toggle('success', success);
-        }
-
-        function showDashboard(username) {
-            authContainer.style.display = 'none';
-            dashboard.style.display = 'block';
-            welcomeText.textContent = `Welcome, ${username}!`;
+        function showDashboard(username, instant = false) {
+            const doShow = () => {
+                authContainer.classList.add('hidden');
+                setTimeout(() => {
+                    authContainer.style.display = 'none';
+                    dashboard.style.display = 'block';
+                    dashboard.style.animation = 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+                    welcomeText.textContent = `Welcome, ${username}!`;
+                }, 400);
+            };
+            if (instant) doShow();
+            else doShow();
         }
 
         logoutBtn.addEventListener('click', () => {
-            localStorage.setItem('aurora_logged_in', 'false');
-            localStorage.removeItem('aurora_current_user');
-            dashboard.style.display = 'none';
-            authContainer.style.display = 'block';
-            messageEl.textContent = '';
-            usernameInput.value = '';
-            keyInput.value = '';
-            confirmKeyInput.value = '';
+            dashboard.style.opacity = '0';
+            dashboard.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                localStorage.setItem('aurora_logged_in', 'false');
+                localStorage.removeItem('aurora_current_user');
+                dashboard.style.display = 'none';
+                dashboard.style.opacity = '1';
+                dashboard.style.transform = 'scale(1)';
+                authContainer.style.display = 'block';
+                authContainer.classList.remove('hidden');
+                messageEl.classList.remove('show');
+                usernameInput.value = '';
+                keyInput.value = '';
+                confirmKeyInput.value = '';
+            }, 400);
         });
     </script>
 </body>
