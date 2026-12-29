@@ -13,7 +13,9 @@
         }
 
         body {
-            background-color: #0b0d17;
+            background: linear-gradient(135deg, #0b0d17 0%, #141528 100%);
+            background-size: 200% 200%;
+            animation: bgShift 15s ease infinite;
             color: #e1e1e4;
             min-height: 100vh;
             padding: 40px 20px;
@@ -22,28 +24,88 @@
             align-items: center;
         }
 
+        @keyframes bgShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
         .admin-container {
             width: 100%;
             max-width: 1000px;
-            background: rgba(20, 22, 35, 0.9);
+            background: rgba(20, 22, 35, 0.85);
             border: 1px solid rgba(255,255,255,0.08);
             border-radius: 16px;
             padding: 30px;
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            backdrop-filter: blur(12px);
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
         h1 {
             font-size: 26px;
             margin-bottom: 8px;
-            background: linear-gradient(90deg, #7c6cff, #48beff);
+            background: linear-gradient(90deg, #7c6cff, #48beff, #7c6cff);
+            background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            animation: gradientShift 4s linear infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
         }
 
         .subtitle {
             color: #8b93b0;
             font-size: 14px;
             margin-bottom: 30px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 140px;
+            background: rgba(30, 33, 50, 0.8);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(124, 108, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(124, 108, 255, 0.15);
+        }
+
+        .stat-card .num {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #7c6cff, #48beff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+            color: #8b93b0;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .section {
@@ -56,6 +118,17 @@
             color: #e1e1e4;
             border-bottom: 1px solid rgba(255,255,255,0.1);
             padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section h2::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: linear-gradient(180deg, #7c6cff, #48beff);
+            border-radius: 2px;
         }
 
         .form-row {
@@ -74,25 +147,34 @@
             color: #fff;
             font-size: 14px;
             outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
         }
 
         input[type="text"]:focus {
             border-color: #7c6cff;
+            box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.2);
         }
 
         button {
             padding: 12px 24px;
             background: linear-gradient(90deg, #7c6cff, #48beff);
+            background-size: 200% auto;
             border: none;
             border-radius: 8px;
             color: #fff;
             font-weight: 700;
             cursor: pointer;
-            transition: opacity 0.2s;
+            transition: background-position 0.5s, transform 0.2s, box-shadow 0.3s;
         }
 
         button:hover {
-            opacity: 0.9;
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 108, 255, 0.35);
+        }
+
+        button:active {
+            transform: translateY(0) scale(0.97);
         }
 
         .key-list, .user-list {
@@ -101,6 +183,16 @@
             overflow-y: auto;
             border: 1px solid #2d3148;
             border-radius: 8px;
+            background: rgba(13, 14, 21, 0.5);
+        }
+
+        .key-list::-webkit-scrollbar, .user-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .key-list::-webkit-scrollbar-thumb, .user-list::-webkit-scrollbar-thumb {
+            background: #3b3b99;
+            border-radius: 3px;
         }
 
         table {
@@ -119,11 +211,25 @@
             background: #181a28;
             color: #8b93b0;
             font-weight: 600;
+            position: sticky;
+            top: 0;
         }
 
-        tr:last-child td {
-            border-bottom: none;
+        tr {
+            animation: rowIn 0.4s ease forwards;
+            opacity: 0;
         }
+
+        @keyframes rowIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        tr:hover {
+            background: rgba(124, 108, 255, 0.05);
+        }
+
+        tr:last-child td { border-bottom: none; }
 
         .badge {
             padding: 4px 10px;
@@ -153,6 +259,12 @@
             padding: 4px 8px;
             border-radius: 4px;
             color: #48beff;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .key-code:hover {
+            background: #7c6cff;
+            color: #fff;
         }
 
         .back-link {
@@ -161,16 +273,75 @@
             color: #48beff;
             text-decoration: none;
             font-size: 14px;
+            transition: color 0.3s, letter-spacing 0.3s;
+        }
+
+        .back-link:hover {
+            color: #7c6cff;
+            letter-spacing: 1px;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 9999;
+        }
+
+        .toast {
+            background: #1e2132;
+            border-left: 4px solid #7c6cff;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            animation: toastIn 0.3s ease forwards;
+            min-width: 220px;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .toast.out {
+            animation: toastOut 0.3s ease forwards;
+        }
+
+        @keyframes toastOut {
+            to { opacity: 0; transform: translateX(30px); }
         }
     </style>
 </head>
 <body>
 
+<div class="toast-container" id="toast-container"></div>
+
 <div class="admin-container">
     <h1>Admin Panel</h1>
     <p class="subtitle">Manage keys and view registered users.</p>
 
-    <!-- Generate Key Section -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="num" id="stat-total-keys">0</div>
+            <div class="label">Total Keys</div>
+        </div>
+        <div class="stat-card">
+            <div class="num" id="stat-used-keys">0</div>
+            <div class="label">Used Keys</div>
+        </div>
+        <div class="stat-card">
+            <div class="num" id="stat-users">0</div>
+            <div class="label">Users</div>
+        </div>
+    </div>
+
     <div class="section">
         <h2>Generate New Key</h2>
         <div class="form-row">
@@ -180,7 +351,6 @@
         <div id="generated-key-display" style="margin-top: 15px; font-size: 16px; color: #50d296; font-weight: bold;"></div>
     </div>
 
-    <!-- Keys List -->
     <div class="section">
         <h2>All Keys</h2>
         <div class="key-list">
@@ -198,7 +368,6 @@
         </div>
     </div>
 
-    <!-- Users List -->
     <div class="section">
         <h2>Registered Users</h2>
         <div class="user-list">
@@ -224,22 +393,55 @@
     const generatedDisplay = document.getElementById('generated-key-display');
     const keysTableBody = document.getElementById('keys-table-body');
     const usersTableBody = document.getElementById('users-table-body');
+    const toastContainer = document.getElementById('toast-container');
 
-    function getKeys() {
-        return JSON.parse(localStorage.getItem('aurora_keys') || '{}');
+    const statTotalKeys = document.getElementById('stat-total-keys');
+    const statUsedKeys = document.getElementById('stat-used-keys');
+    const statUsers = document.getElementById('stat-users');
+
+    function showToast(msg) {
+        const t = document.createElement('div');
+        t.classList.add('toast');
+        t.textContent = msg;
+        toastContainer.appendChild(t);
+        setTimeout(() => {
+            t.classList.add('out');
+            setTimeout(() => t.remove(), 300);
+        }, 2500);
     }
-    function saveKeys(keys) {
-        localStorage.setItem('aurora_keys', JSON.stringify(keys));
+
+    function animateNumber(el, target) {
+        const current = parseInt(el.textContent) || 0;
+        if (current === target) return;
+        const duration = 500;
+        const start = performance.now();
+        function step(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const value = Math.floor(current + (target - current) * (1 - Math.pow(1 - progress, 3)));
+            el.textContent = value;
+            if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
     }
-    function getUsers() {
-        return JSON.parse(localStorage.getItem('aurora_users') || '{}');
-    }
+
+    function getKeys() { return JSON.parse(localStorage.getItem('aurora_keys') || '{}'); }
+    function saveKeys(keys) { localStorage.setItem('aurora_keys', JSON.stringify(keys)); }
+    function getUsers() { return JSON.parse(localStorage.getItem('aurora_users') || '{}'); }
 
     function renderTables() {
         const keys = getKeys();
+        const users = getUsers();
+
+        // Stats
+        const keyEntries = Object.entries(keys);
+        animateNumber(statTotalKeys, keyEntries.length);
+        animateNumber(statUsedKeys, keyEntries.filter(([, d]) => d.used).length);
+        animateNumber(statUsers, Object.keys(users).length);
+
         keysTableBody.innerHTML = '';
-        for (const [key, data] of Object.entries(keys)) {
+        keyEntries.forEach(([key, data], index) => {
             const tr = document.createElement('tr');
+            tr.style.animationDelay = `${index * 0.04}s`;
             const statusClass = data.used ? 'used' : 'available';
             const statusText = data.used ? 'Used' : 'Available';
             tr.innerHTML = `
@@ -249,19 +451,19 @@
                 <td>${data.admin ? '<span class="badge admin">Admin</span>' : 'No'}</td>
             `;
             keysTableBody.appendChild(tr);
-        }
+        });
 
-        const users = getUsers();
         usersTableBody.innerHTML = '';
-        for (const [username, data] of Object.entries(users)) {
+        Object.entries(users).forEach(([username, data], index) => {
             const tr = document.createElement('tr');
+            tr.style.animationDelay = `${index * 0.04}s`;
             tr.innerHTML = `
                 <td>${username}</td>
                 <td><span class="key-code">${data.key}</span></td>
                 <td>${data.admin ? '<span class="badge admin">Admin</span>' : 'No'}</td>
             `;
             usersTableBody.appendChild(tr);
-        }
+        });
     }
 
     generateBtn.addEventListener('click', () => {
@@ -271,13 +473,17 @@
         }
         const keys = getKeys();
         if (keys[key]) {
-            alert('Key already exists.');
+            showToast('Key already exists.');
             return;
         }
         keys[key] = { used: false, admin: false };
         saveKeys(keys);
         generatedDisplay.textContent = 'Generated Key: ' + key;
+        generatedDisplay.style.animation = 'none';
+        void generatedDisplay.offsetWidth;
+        generatedDisplay.style.animation = 'fadeInUp 0.4s ease';
         newKeyInput.value = '';
+        showToast('New key generated!');
         renderTables();
     });
 
