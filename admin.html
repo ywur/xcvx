@@ -3,740 +3,205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#070912">
     <title>Aurora — Admin Panel</title>
     <style>
-        /* ===== DESIGN TOKENS ===== */
         :root {
-            --bg-0: #060812;
-            --bg-1: #0d1020;
-            --surface: rgba(20, 24, 48, 0.72);
-            --surface-strong: rgba(18, 22, 42, 0.92);
-            --surface-hover: rgba(124, 108, 255, 0.06);
-            --border: rgba(255, 255, 255, 0.08);
-            --border-strong: rgba(255, 255, 255, 0.16);
-            --text: #eef0ff;
-            --text-muted: #9aa2c4;
-            --text-faint: #6b7396;
-            --accent: #7c6cff;
-            --accent-2: #48beff;
-            --accent-3: #a78bfa;
-            --success: #4ac98b;
-            --danger: #ff6b7a;
-            --grad-accent: linear-gradient(135deg, #7c6cff 0%, #48beff 100%);
-            --grad-text: linear-gradient(90deg, #a78bfa, #48beff, #a78bfa);
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-            --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
-            --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
-            --shadow-glow: 0 0 32px rgba(124, 108, 255, 0.35);
-            --radius-sm: 8px;
-            --radius-md: 14px;
-            --radius-lg: 20px;
-            --radius-pill: 999px;
-            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-            --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-            --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+            --bg: #071928;
+            --surface: rgba(14, 35, 55, 0.9);
+            --surface-2: rgba(9, 25, 40, 0.85);
+            --line: rgba(124, 198, 255, 0.16);
+            --line-strong: rgba(124, 198, 255, 0.3);
+            --text: #eef6fc;
+            --text-muted: #8eb2d1;
+            --blue: #7cc6ff;
+            --success: #4fd19a;
+            --danger: #ff6b7d;
+            --grad: linear-gradient(135deg, #3c91d4, #76c6ff);
+            --sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            --mono: 'JetBrains Mono', ui-monospace, monospace;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html, body {
-            min-height: 100%;
-            font-family: var(--font-sans);
-            background: var(--bg-0);
-            color: var(--text);
-            -webkit-font-smoothing: antialiased;
-        }
-
         body {
-            position: relative;
+            font-family: var(--sans);
+            background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(124,198,255,0.12), transparent 60%), var(--bg);
+            color: var(--text);
+            min-height: 100vh;
             padding: 40px 20px 60px;
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow-x: hidden;
+            justify-content: center;
         }
-
-        /* Ambient background */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background:
-                radial-gradient(ellipse 80% 55% at 50% -10%, rgba(124, 108, 255, 0.25) 0%, transparent 60%),
-                radial-gradient(ellipse 60% 50% at 90% 90%, rgba(72, 190, 255, 0.16) 0%, transparent 60%),
-                linear-gradient(180deg, #060812 0%, #0d1020 55%, #141528 100%);
-            background-size: 200% 200%;
-            animation: bgShift 20s ease infinite;
-        }
-
-        @keyframes bgShift {
-            0%, 100% { background-position: 0% 50%; }
-            50%      { background-position: 100% 50%; }
-        }
-
-        /* ===== LAYOUT ===== */
-        .container {
-            width: 100%;
-            max-width: 1040px;
-            animation: fadeUp 0.7s var(--ease-out) both;
-        }
-
-        @keyframes fadeUp {
-            0%   { opacity: 0; transform: translateY(24px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ===== HEADER ===== */
-        .page-header {
+        .container { width: 100%; max-width: 1020px; }
+        .header {
             display: flex;
-            align-items: flex-end;
             justify-content: space-between;
-            gap: 16px;
+            align-items: flex-end;
             flex-wrap: wrap;
+            gap: 12px;
             margin-bottom: 28px;
         }
-
-        .page-title {
-            font-size: clamp(24px, 3.2vw, 32px);
-            font-weight: 800;
-            letter-spacing: 1px;
-            line-height: 1.1;
-            background: var(--grad-text);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradientShift 5s linear infinite;
-        }
-
-        @keyframes gradientShift {
-            0%   { background-position: 0% center; }
-            100% { background-position: 200% center; }
-        }
-
-        .page-subtitle {
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-top: 6px;
-        }
-
+        .header h1 { font-size: 28px; color: #fff; margin-bottom: 4px; }
+        .header p { color: var(--text-muted); font-size: 14px; }
         .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 16px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-strong);
+            padding: 9px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--line-strong);
             background: var(--surface);
-            color: var(--text);
-            font-size: 13px;
-            font-weight: 600;
+            color: #fff;
             text-decoration: none;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: transform 0.2s var(--ease-out), border-color 0.2s, background 0.2s;
+            font-size: 13.5px;
+            font-weight: 600;
         }
-
-        .back-link:hover {
-            transform: translateX(-3px);
-            border-color: var(--accent);
-            background: var(--surface-hover);
-        }
-
-        .back-link:focus-visible {
-            outline: 2px solid var(--accent-2);
-            outline-offset: 3px;
-        }
-
-        /* ===== STATS ===== */
-        .stats-grid {
+        .stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-            gap: 16px;
-            margin-bottom: 28px;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
         }
-
-        .stat-card {
-            position: relative;
-            padding: 22px 20px;
+        .stat {
             background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            box-shadow: var(--shadow-md);
-            overflow: hidden;
-            transition: transform 0.3s var(--ease-out), border-color 0.3s, box-shadow 0.3s;
-            animation: fadeUp 0.6s var(--ease-out) both;
-            animation-delay: var(--d, 0s);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 20px;
         }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: var(--grad-accent);
-            opacity: 0;
-            transition: opacity 0.3s;
-            mix-blend-mode: soft-light;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(124, 108, 255, 0.45);
-            box-shadow: var(--shadow-lg), var(--shadow-glow);
-        }
-
-        .stat-card:hover::before { opacity: 0.35; }
-
-        .stat-num {
-            font-size: 30px;
-            font-weight: 800;
-            line-height: 1;
-            background: var(--grad-text);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradientShift 5s linear infinite;
-        }
-
-        .stat-label {
-            margin-top: 8px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.6px;
-            text-transform: uppercase;
-            color: var(--text-faint);
-        }
-
-        /* ===== SECTIONS ===== */
+        .stat-num { font-size: 28px; font-weight: 800; color: var(--blue); }
+        .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--text-muted); margin-top: 6px; }
         .panel {
-            background: var(--surface-strong);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 26px;
-            margin-bottom: 22px;
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            box-shadow: var(--shadow-lg);
-            animation: fadeUp 0.7s var(--ease-out) both;
-            animation-delay: var(--d, 0s);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
         }
-
-        .panel-title {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 17px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            margin-bottom: 18px;
-        }
-
-        .panel-title::before {
-            content: '';
-            width: 4px;
-            height: 18px;
-            border-radius: 2px;
-            background: var(--grad-accent);
-        }
-
-        /* ===== FORM ROW ===== */
-        .form-row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
+        .panel h2 { font-size: 16px; margin-bottom: 16px; color: #fff; }
+        .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
         .input {
-            flex: 1;
-            min-width: 200px;
-            padding: 13px 16px;
-            background: rgba(8, 10, 20, 0.7);
-            border: 1px solid var(--border-strong);
-            border-radius: var(--radius-sm);
-            color: var(--text);
-            font-family: var(--font-sans);
+            flex: 1; min-width: 200px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--line-strong);
+            background: var(--surface-2);
+            color: #fff;
             font-size: 14px;
             outline: none;
-            transition: border-color 0.2s, box-shadow 0.25s, background 0.2s;
         }
-
-        .input::placeholder { color: var(--text-faint); }
-
-        .input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.22);
-            background: rgba(12, 14, 28, 0.9);
-        }
-
+        .input:focus { border-color: var(--blue); }
         .btn {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 13px 24px;
+            padding: 12px 22px;
+            border-radius: 10px;
             border: none;
-            border-radius: var(--radius-sm);
-            background: var(--grad-accent);
-            background-size: 200% auto;
-            color: #fff;
-            font-family: var(--font-sans);
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
+            background: var(--grad);
+            color: #051826;
+            font-weight: 800;
             cursor: pointer;
-            overflow: hidden;
-            box-shadow: var(--shadow-md);
-            transition: background-position 0.5s var(--ease-out), transform 0.2s var(--ease-out), box-shadow 0.3s;
+            font-size: 14px;
         }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -120%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
-            transition: left 0.6s var(--ease-out);
-        }
-
-        .btn:hover {
-            background-position: right center;
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg), var(--shadow-glow);
-        }
-
-        .btn:hover::before { left: 120%; }
-        .btn:active { transform: translateY(0) scale(0.97); }
-        .btn:focus-visible {
-            outline: 2px solid var(--accent-2);
-            outline-offset: 3px;
-        }
-
-        .generated-key {
-            margin-top: 16px;
-            font-family: var(--font-mono);
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--success);
-            min-height: 22px;
-            opacity: 0;
-            transform: translateY(-6px);
-            transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
-        }
-
-        .generated-key.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ===== TABLES ===== */
-        .table-wrap {
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            background: rgba(8, 10, 20, 0.55);
-        }
-
-        .table-scroll {
-            max-height: 320px;
-            overflow-y: auto;
-        }
-
-        .table-scroll::-webkit-scrollbar { width: 7px; }
-        .table-scroll::-webkit-scrollbar-track { background: transparent; }
-        .table-scroll::-webkit-scrollbar-thumb {
-            background: rgba(124, 108, 255, 0.35);
-            border-radius: 4px;
-        }
-        .table-scroll::-webkit-scrollbar-thumb:hover {
-            background: rgba(124, 108, 255, 0.6);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13.5px;
-        }
-
-        thead th {
-            position: sticky;
-            top: 0;
-            z-index: 2;
-            padding: 13px 18px;
-            text-align: left;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: var(--text-faint);
-            background: rgba(14, 16, 32, 0.96);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        tbody td {
-            padding: 13px 18px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            color: var(--text);
-            vertical-align: middle;
-        }
-
-        tbody tr {
-            animation: rowIn 0.45s var(--ease-out) both;
-            animation-delay: var(--d, 0s);
-            transition: background 0.2s;
-        }
-
-        @keyframes rowIn {
-            0%   { opacity: 0; transform: translateX(-14px); }
-            100% { opacity: 1; transform: translateX(0); }
-        }
-
-        tbody tr:hover { background: var(--surface-hover); }
-        tbody tr:last-child td { border-bottom: none; }
-
-        /* ===== BADGES ===== */
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 11px;
-            border-radius: var(--radius-pill);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            border: 1px solid transparent;
-        }
-
-        .badge::before {
-            content: '';
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: currentColor;
-            box-shadow: 0 0 8px currentColor;
-        }
-
-        .badge-used {
-            background: rgba(255, 107, 122, 0.14);
-            border-color: rgba(255, 107, 122, 0.3);
-            color: var(--danger);
-        }
-
-        .badge-available {
-            background: rgba(74, 201, 139, 0.14);
-            border-color: rgba(74, 201, 139, 0.3);
-            color: var(--success);
-        }
-
-        .badge-admin {
-            background: rgba(124, 108, 255, 0.16);
-            border-color: rgba(124, 108, 255, 0.35);
-            color: var(--accent-3);
-        }
-
-        .key-code {
-            display: inline-block;
-            font-family: var(--font-mono);
-            font-size: 12.5px;
-            font-weight: 600;
-            color: var(--accent-2);
-            background: rgba(72, 190, 255, 0.08);
-            border: 1px solid rgba(72, 190, 255, 0.18);
-            padding: 4px 10px;
-            border-radius: 6px;
-            transition: background 0.2s, color 0.2s, border-color 0.2s;
-        }
-
-        .key-code:hover {
-            background: rgba(124, 108, 255, 0.2);
-            border-color: var(--accent);
-            color: #fff;
-        }
-
-        /* ===== EMPTY STATE ===== */
-        .empty {
-            padding: 28px 18px;
-            text-align: center;
-            color: var(--text-faint);
-            font-size: 13px;
-        }
-
-        /* ===== TOASTS ===== */
-        .toast-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            z-index: 9999;
-            pointer-events: none;
-        }
-
-        .toast {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 230px;
-            padding: 13px 18px;
-            background: var(--surface-strong);
-            border: 1px solid var(--border-strong);
-            border-left: 3px solid var(--accent);
-            border-radius: var(--radius-sm);
-            color: var(--text);
-            font-size: 13px;
-            font-weight: 600;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            box-shadow: var(--shadow-lg);
-            animation: toastIn 0.4s var(--ease-spring) both;
-            pointer-events: auto;
-        }
-
-        .toast.out { animation: toastOut 0.3s var(--ease-out) both; }
-
-        @keyframes toastIn {
-            0%   { opacity: 0; transform: translateX(40px) scale(0.9); }
-            100% { opacity: 1; transform: translateX(0) scale(1); }
-        }
-
-        @keyframes toastOut {
-            0%   { opacity: 1; transform: translateX(0) scale(1); }
-            100% { opacity: 0; transform: translateX(40px) scale(0.9); }
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 640px) {
-            body { padding: 24px 14px 44px; }
-            .panel { padding: 20px 16px; }
-            .stat-num { font-size: 24px; }
-            thead th, tbody td { padding: 11px 12px; }
-            .table-scroll { max-height: 260px; }
-        }
-
-        /* ===== REDUCED MOTION ===== */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.001ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.001ms !important;
-            }
-        }
+        .generated-key { margin-top: 14px; font-family: var(--mono); color: var(--success); font-weight: 600; min-height: 20px; }
+        .table-wrap { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+        .table-scroll { max-height: 320px; overflow-y: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th { text-align: left; padding: 12px 16px; background: rgba(124,198,255,0.08); color: var(--blue); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; position: sticky; top: 0; }
+        td { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .badge { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+        .badge-used { background: rgba(255,107,125,0.15); color: var(--danger); }
+        .badge-available { background: rgba(79,209,154,0.15); color: var(--success); }
+        .badge-admin { background: rgba(124,198,255,0.18); color: var(--blue); }
+        .key-code { font-family: var(--mono); color: var(--blue); background: rgba(124,198,255,0.08); padding: 3px 8px; border-radius: 6px; }
     </style>
 </head>
 <body>
-
-<div class="toast-container" id="toast-container" aria-live="polite"></div>
-
-<main class="container">
-    <header class="page-header">
+<div class="container">
+    <header class="header">
         <div>
-            <h1 class="page-title">Admin Panel</h1>
-            <p class="page-subtitle">Generate keys, manage access, and view registered users.</p>
+            <h1>Admin Panel</h1>
+            <p>Issue access keys, monitor registrations, and manage OAuth users.</p>
         </div>
-        <a href="index.html" class="back-link">← Back to Login</a>
+        <a href="index.html" class="back-link">← Back to OSINT Dashboard</a>
     </header>
 
-    <section class="stats-grid">
-        <div class="stat-card" style="--d:0.05s">
-            <div class="stat-num" id="stat-total-keys">0</div>
-            <div class="stat-label">Total Keys</div>
-        </div>
-        <div class="stat-card" style="--d:0.12s">
-            <div class="stat-num" id="stat-used-keys">0</div>
-            <div class="stat-label">Used Keys</div>
-        </div>
-        <div class="stat-card" style="--d:0.19s">
-            <div class="stat-num" id="stat-available-keys">0</div>
-            <div class="stat-label">Available</div>
-        </div>
-        <div class="stat-card" style="--d:0.26s">
-            <div class="stat-num" id="stat-users">0</div>
-            <div class="stat-label">Users</div>
-        </div>
+    <section class="stats">
+        <div class="stat"><div class="stat-num" id="s-total">0</div><div class="stat-label">Total Keys</div></div>
+        <div class="stat"><div class="stat-num" id="s-used">0</div><div class="stat-label">Used</div></div>
+        <div class="stat"><div class="stat-num" id="s-avail">0</div><div class="stat-label">Available</div></div>
+        <div class="stat"><div class="stat-num" id="s-users">0</div><div class="stat-label">Users</div></div>
     </section>
 
-    <section class="panel" style="--d:0.2s">
-        <h2 class="panel-title">Generate New Key</h2>
+    <section class="panel">
+        <h2>Generate Access Key</h2>
         <div class="form-row">
-            <input type="text" class="input" id="new-key-input" placeholder="Enter a custom key or leave blank to auto-generate" autocomplete="off">
-            <button class="btn" id="generate-key-btn">Generate Key</button>
+            <input class="input" id="new-key" placeholder="Custom key (leave blank to auto-generate)">
+            <button class="btn" id="btn-gen">Generate Key</button>
         </div>
-        <div class="generated-key" id="generated-key-display"></div>
+        <div class="generated-key" id="gen-out"></div>
     </section>
 
-    <section class="panel" style="--d:0.28s">
-        <h2 class="panel-title">All Keys</h2>
-        <div class="table-wrap">
-            <div class="table-scroll">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Key</th>
-                            <th>Status</th>
-                            <th>Assigned To</th>
-                            <th>Admin</th>
-                        </tr>
-                    </thead>
-                    <tbody id="keys-table-body"></tbody>
-                </table>
-            </div>
-        </div>
+    <section class="panel">
+        <h2>Keys</h2>
+        <div class="table-wrap"><div class="table-scroll">
+            <table>
+                <thead><tr><th>Key</th><th>Status</th><th>Assigned To</th><th>Admin</th></tr></thead>
+                <tbody id="keys-body"></tbody>
+            </table>
+        </div></div>
     </section>
 
-    <section class="panel" style="--d:0.36s">
-        <h2 class="panel-title">Registered Users</h2>
-        <div class="table-wrap">
-            <div class="table-scroll">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Username</th>
-                            <th>Key Used</th>
-                            <th>Admin</th>
-                        </tr>
-                    </thead>
-                    <tbody id="users-table-body"></tbody>
-                </table>
-            </div>
-        </div>
+    <section class="panel">
+        <h2>Users</h2>
+        <div class="table-wrap"><div class="table-scroll">
+            <table>
+                <thead><tr><th>Username / Email</th><th>Auth</th><th>Key</th><th>Admin</th></tr></thead>
+                <tbody id="users-body"></tbody>
+            </table>
+        </div></div>
     </section>
-</main>
+</div>
 
 <script>
-    /* ===== ELEMENTS ===== */
-    const newKeyInput = document.getElementById('new-key-input');
-    const generateBtn = document.getElementById('generate-key-btn');
-    const generatedDisplay = document.getElementById('generated-key-display');
-    const keysTableBody = document.getElementById('keys-table-body');
-    const usersTableBody = document.getElementById('users-table-body');
-    const toastContainer = document.getElementById('toast-container');
+    const getKeys = () => JSON.parse(localStorage.getItem('aurora_keys') || '{}');
+    const saveKeys = k => localStorage.setItem('aurora_keys', JSON.stringify(k));
+    const getUsers = () => JSON.parse(localStorage.getItem('aurora_users') || '{}');
 
-    const statTotalKeys = document.getElementById('stat-total-keys');
-    const statUsedKeys = document.getElementById('stat-used-keys');
-    const statAvailableKeys = document.getElementById('stat-available-keys');
-    const statUsers = document.getElementById('stat-users');
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* ===== TOASTS ===== */
-    function showToast(msg, kind = 'info') {
-        const t = document.createElement('div');
-        t.classList.add('toast');
-        if (kind === 'error') t.style.borderLeftColor = 'var(--danger)';
-        if (kind === 'success') t.style.borderLeftColor = 'var(--success)';
-        t.textContent = msg;
-        toastContainer.appendChild(t);
-        setTimeout(() => {
-            t.classList.add('out');
-            setTimeout(() => t.remove(), 320);
-        }, 2600);
-    }
-
-    /* ===== ANIMATED COUNTERS ===== */
-    function animateNumber(el, target) {
-        if (reducedMotion) { el.textContent = target; return; }
-        const current = parseInt(el.textContent, 10) || 0;
-        if (current === target) return;
-        const duration = 550;
-        const start = performance.now();
-        function step(now) {
-            const p = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = Math.round(current + (target - current) * eased);
-            if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-    }
-
-    /* ===== STORAGE (preserved) ===== */
-    function getKeys() { return JSON.parse(localStorage.getItem('aurora_keys') || '{}'); }
-    function saveKeys(keys) { localStorage.setItem('aurora_keys', JSON.stringify(keys)); }
-    function getUsers() { return JSON.parse(localStorage.getItem('aurora_users') || '{}'); }
-
-    /* ===== RENDER ===== */
-    function renderTables() {
+    function render() {
         const keys = getKeys();
         const users = getUsers();
-        const keyEntries = Object.entries(keys);
+        const kEntries = Object.entries(keys);
+        document.getElementById('s-total').textContent = kEntries.length;
+        document.getElementById('s-used').textContent = kEntries.filter(([,d]) => d.used).length;
+        document.getElementById('s-avail').textContent = kEntries.filter(([,d]) => !d.used).length;
+        document.getElementById('s-users').textContent = Object.keys(users).length;
 
-        animateNumber(statTotalKeys, keyEntries.length);
-        animateNumber(statUsedKeys, keyEntries.filter(([, d]) => d.used).length);
-        animateNumber(statAvailableKeys, keyEntries.filter(([, d]) => !d.used).length);
-        animateNumber(statUsers, Object.keys(users).length);
+        document.getElementById('keys-body').innerHTML = kEntries.map(([k, d]) => `
+            <tr>
+                <td><span class="key-code">${k}</span></td>
+                <td><span class="badge ${d.used ? 'badge-used' : 'badge-available'}">${d.used ? 'Used' : 'Available'}</span></td>
+                <td>${d.assignedTo || '—'}</td>
+                <td>${d.admin ? '<span class="badge badge-admin">Admin</span>' : 'No'}</td>
+            </tr>
+        `).join('') || '<tr><td colspan="4" style="text-align:center;color:#7ea4c4;">No keys yet.</td></tr>';
 
-        /* Keys table */
-        keysTableBody.innerHTML = '';
-        if (keyEntries.length === 0) {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `<td colspan="4" class="empty">No keys yet. Generate one above.</td>`;
-            keysTableBody.appendChild(tr);
-        } else {
-            keyEntries.forEach(([key, data], i) => {
-                const tr = document.createElement('tr');
-                tr.style.setProperty('--d', `${i * 0.035}s`);
-                const statusClass = data.used ? 'badge-used' : 'badge-available';
-                const statusText = data.used ? 'Used' : 'Available';
-                tr.innerHTML = `
-                    <td><span class="key-code">${key}</span></td>
-                    <td><span class="badge ${statusClass}">${statusText}</span></td>
-                    <td>${data.assignedTo || '—'}</td>
-                    <td>${data.admin ? '<span class="badge badge-admin">Admin</span>' : 'No'}</td>
-                `;
-                keysTableBody.appendChild(tr);
-            });
-        }
-
-        /* Users table */
-        usersTableBody.innerHTML = '';
-        const userEntries = Object.entries(users);
-        if (userEntries.length === 0) {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `<td colspan="3" class="empty">No users registered yet.</td>`;
-            usersTableBody.appendChild(tr);
-        } else {
-            userEntries.forEach(([username, data], i) => {
-                const tr = document.createElement('tr');
-                tr.style.setProperty('--d', `${i * 0.035}s`);
-                tr.innerHTML = `
-                    <td>${username}</td>
-                    <td><span class="key-code">${data.key}</span></td>
-                    <td>${data.admin ? '<span class="badge badge-admin">Admin</span>' : 'No'}</td>
-                `;
-                usersTableBody.appendChild(tr);
-            });
-        }
+        document.getElementById('users-body').innerHTML = Object.entries(users).map(([u, d]) => `
+            <tr>
+                <td>${u}</td>
+                <td>${d.google ? 'Google OAuth' : 'Key'}</td>
+                <td><span class="key-code">${d.key}</span></td>
+                <td>${d.admin ? '<span class="badge badge-admin">Admin</span>' : 'No'}</td>
+            </tr>
+        `).join('') || '<tr><td colspan="4" style="text-align:center;color:#7ea4c4;">No users yet.</td></tr>';
     }
 
-    /* ===== GENERATE KEY (preserved) ===== */
-    generateBtn.addEventListener('click', () => {
-        let key = newKeyInput.value.trim();
-        if (!key) {
-            key = 'AURORA-' + Math.random().toString(36).substring(2, 10).toUpperCase();
-        }
+    document.getElementById('btn-gen').addEventListener('click', () => {
+        const inp = document.getElementById('new-key');
+        let key = inp.value.trim() || ('OATH-' + Math.random().toString(36).slice(2, 10).toUpperCase());
         const keys = getKeys();
-        if (keys[key]) {
-            showToast('Key already exists.', 'error');
-            return;
-        }
+        if (keys[key]) { document.getElementById('gen-out').textContent = 'Key already exists.'; return; }
         keys[key] = { used: false, admin: false };
         saveKeys(keys);
-
-        generatedDisplay.textContent = 'Generated: ' + key;
-        generatedDisplay.classList.remove('show');
-        void generatedDisplay.offsetWidth;
-        generatedDisplay.classList.add('show');
-
-        newKeyInput.value = '';
-        showToast('New key generated!', 'success');
-        renderTables();
+        document.getElementById('gen-out').textContent = 'Generated: ' + key;
+        inp.value = '';
+        render();
     });
 
-    renderTables();
+    render();
 </script>
 </body>
 </html>
