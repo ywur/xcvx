@@ -3,322 +3,264 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#070912">
+    <meta name="theme-color" content="#07080f">
     <title>Aurora — Sign In</title>
     <style>
-        /* ===== DESIGN TOKENS ===== */
+        /* ============================================================
+           DESIGN TOKENS
+           ============================================================ */
         :root {
-            --bg-0: #060812;
-            --bg-1: #0d1020;
-            --bg-2: #141830;
-            --surface: rgba(20, 24, 48, 0.72);
-            --surface-strong: rgba(24, 28, 56, 0.9);
-            --border: rgba(255, 255, 255, 0.08);
-            --border-strong: rgba(255, 255, 255, 0.16);
-            --text: #eef0ff;
-            --text-muted: #9aa2c4;
-            --text-faint: #6b7396;
-            --accent: #7c6cff;
-            --accent-2: #48beff;
-            --accent-3: #a78bfa;
-            --success: #4ac98b;
-            --danger: #ff6b7a;
-            --grad-accent: linear-gradient(135deg, #7c6cff 0%, #48beff 100%);
-            --grad-text: linear-gradient(90deg, #a78bfa, #48beff, #a78bfa);
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-            --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
-            --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
-            --shadow-glow: 0 0 32px rgba(124, 108, 255, 0.35);
-            --radius-sm: 8px;
-            --radius-md: 14px;
-            --radius-lg: 20px;
-            --radius-pill: 999px;
-            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-            --dur-fast: 0.2s;
-            --dur-mid: 0.45s;
-            --dur-slow: 0.8s;
-            --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-            --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+            /* Surfaces */
+            --bg: #07080f;
+            --bg-elev: #0d0f1a;
+            --surface: #11141f;
+            --surface-2: #161a29;
+            --surface-3: #1c2133;
+
+            /* Borders */
+            --line: rgba(255, 255, 255, 0.07);
+            --line-strong: rgba(255, 255, 255, 0.13);
+
+            /* Text */
+            --text: #f2f4fb;
+            --text-2: #a8b0c8;
+            --text-3: #6e7694;
+
+            /* Accents */
+            --accent: #8b7dff;
+            --accent-2: #5bc8ff;
+            --accent-soft: rgba(139, 125, 255, 0.12);
+            --success: #4fd19a;
+            --danger: #ff6b7d;
+
+            /* Gradients */
+            --grad: linear-gradient(135deg, #8b7dff 0%, #5bc8ff 100%);
+            --grad-text: linear-gradient(90deg, #b3a8ff 0%, #7fd4ff 100%);
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+            /* Radii */
+            --r-sm: 8px;
+            --r-md: 12px;
+            --r-lg: 18px;
+            --r-pill: 999px;
+
+            /* Motion */
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+            --t-fast: 0.16s;
+            --t-mid: 0.3s;
+            --t-slow: 0.6s;
+
+            /* Type */
+            --sans: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         html, body {
             height: 100%;
-            font-family: var(--font-sans);
-            background: var(--bg-0);
+            font-family: var(--sans);
+            background: var(--bg);
             color: var(--text);
             overflow: hidden;
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* ===== BACKGROUND ===== */
-        .sky {
+        /* ============================================================
+           BACKGROUND — calm, minimal
+           ============================================================ */
+        .bg {
             position: fixed;
             inset: 0;
-            z-index: -4;
+            z-index: -3;
             background:
-                radial-gradient(ellipse 80% 60% at 50% 0%, #1a1f45 0%, transparent 60%),
-                radial-gradient(ellipse 70% 50% at 20% 30%, rgba(124, 108, 255, 0.22) 0%, transparent 60%),
-                radial-gradient(ellipse 60% 50% at 85% 70%, rgba(72, 190, 255, 0.15) 0%, transparent 60%),
-                linear-gradient(180deg, #060812 0%, #0d1020 45%, #17162e 78%, #2a1a2a 100%);
-            animation: skyDrift 24s ease-in-out infinite alternate;
+                radial-gradient(ellipse 70% 50% at 50% 0%, rgba(139, 125, 255, 0.10) 0%, transparent 55%),
+                radial-gradient(ellipse 60% 50% at 85% 100%, rgba(91, 200, 255, 0.07) 0%, transparent 55%),
+                var(--bg);
         }
 
-        @keyframes skyDrift {
-            0%   { filter: hue-rotate(0deg) brightness(1); }
-            100% { filter: hue-rotate(10deg) brightness(1.08); }
-        }
-
-        .stars, .nebulas, .auroras, .shooting-stars {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-        }
-        .stars { z-index: -3; }
-        .nebulas { z-index: -3; }
-        .auroras { z-index: -3; }
-        .shooting-stars { z-index: -2; }
-
-        .star {
+        /* Subtle starfield — static, very faint */
+        .bg::after {
+            content: '';
             position: absolute;
-            background: #fff;
-            border-radius: 50%;
-            animation: twinkle var(--tw, 3s) ease-in-out infinite;
-            animation-delay: var(--td, 0s);
+            inset: 0;
+            background-image:
+                radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.35), transparent),
+                radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.28), transparent),
+                radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.22), transparent),
+                radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,0.3), transparent),
+                radial-gradient(1px 1px at 10% 85%, rgba(255,255,255,0.2), transparent),
+                radial-gradient(1px 1px at 55% 40%, rgba(255,255,255,0.25), transparent);
+            animation: twinkle 8s ease-in-out infinite alternate;
         }
 
         @keyframes twinkle {
-            0%, 100% { opacity: 0.25; transform: scale(1); }
-            50%      { opacity: 1; transform: scale(1.4); }
+            0% { opacity: 0.5; }
+            100% { opacity: 0.9; }
         }
 
-        .nebula {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(48px);
-            background: radial-gradient(circle, rgba(124, 108, 255, 0.7), transparent 70%);
-            animation: nebulaDrift var(--nd, 16s) ease-in-out infinite alternate;
-            animation-delay: var(--ndelay, 0s);
-            opacity: 0.12;
-        }
-
-        @keyframes nebulaDrift {
-            0%   { transform: translate(0, 0) scale(1); opacity: 0.08; }
-            100% { transform: translate(40px, -30px) scale(1.15); opacity: 0.18; }
-        }
-
-        .aurora-ribbon {
-            position: absolute;
-            width: 130%;
-            height: 180px;
-            left: -15%;
-            background: linear-gradient(90deg, transparent, rgba(124, 108, 255, 0.18), rgba(72, 190, 255, 0.18), transparent);
-            filter: blur(36px);
-            animation: auroraSway var(--ad, 14s) ease-in-out infinite alternate;
-            animation-delay: var(--adelay, 0s);
-        }
-
-        @keyframes auroraSway {
-            0%   { transform: translateX(-6%) skewY(-3deg); opacity: 0.5; }
-            100% { transform: translateX(6%) skewY(3deg); opacity: 1; }
-        }
-
-        .shooting-star {
-            position: absolute;
-            width: 2px; height: 2px;
-            background: #fff;
-            border-radius: 50%;
-            box-shadow: 0 0 8px 3px rgba(255, 255, 255, 0.7);
-            animation: shoot var(--sd, 2.4s) linear forwards;
-        }
-        .shooting-star::after {
-            content: '';
-            position: absolute;
-            top: 50%; left: 100%;
-            width: 110px; height: 1px;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), transparent);
-            transform: translateY(-50%);
-        }
-
-        @keyframes shoot {
-            0%   { transform: translate(0, 0) rotate(35deg); opacity: 0; }
-            12%  { opacity: 1; }
-            100% { transform: translate(340px, 220px) rotate(35deg); opacity: 0; }
-        }
-
-        .trees {
+        /* Soft aurora glow — slow, understated */
+        .glow {
             position: fixed;
-            bottom: 0; left: 0;
-            width: 100%; height: 52%;
-            z-index: -1;
+            border-radius: 50%;
+            filter: blur(120px);
             pointer-events: none;
+            z-index: -2;
+            opacity: 0.5;
+        }
+        .glow-1 {
+            width: 520px; height: 520px;
+            top: -180px; left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(139, 125, 255, 0.5), transparent 70%);
+            animation: drift1 22s ease-in-out infinite alternate;
+        }
+        .glow-2 {
+            width: 420px; height: 420px;
+            bottom: -160px; right: -100px;
+            background: radial-gradient(circle, rgba(91, 200, 255, 0.35), transparent 70%);
+            animation: drift2 26s ease-in-out infinite alternate;
         }
 
-        .tree {
-            position: absolute;
-            bottom: 0;
-            background: #04040a;
-            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-            transform-origin: bottom center;
-            animation: treeSway var(--ts, 7s) ease-in-out infinite alternate;
-            animation-delay: var(--tdelay, 0s);
+        @keyframes drift1 {
+            0%   { transform: translateX(-50%) translateY(0) scale(1); }
+            100% { transform: translateX(-46%) translateY(30px) scale(1.08); }
+        }
+        @keyframes drift2 {
+            0%   { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-30px, -20px) scale(1.1); }
         }
 
-        @keyframes treeSway {
-            0%   { transform: skewX(-0.6deg); }
-            100% { transform: skewX(0.6deg); }
-        }
-
-        /* ===== LAYOUT ===== */
+        /* ============================================================
+           STAGE
+           ============================================================ */
         .stage {
-            position: relative;
-            z-index: 10;
             height: 100%;
             display: grid;
             place-items: center;
             padding: 24px;
+            position: relative;
+            z-index: 1;
         }
 
-        .auth-shell {
+        /* ============================================================
+           AUTH CARD
+           ============================================================ */
+        .auth-wrap {
             width: 100%;
-            max-width: 420px;
-            animation: fadeUp var(--dur-slow) var(--ease-out) both;
+            max-width: 400px;
+            animation: enter 0.7s var(--ease) both;
         }
 
-        @keyframes fadeUp {
-            0%   { opacity: 0; transform: translateY(28px) scale(0.98); }
+        @keyframes enter {
+            0%   { opacity: 0; transform: translateY(20px) scale(0.98); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* ===== LOGO ===== */
+        .auth-wrap.leaving {
+            opacity: 0;
+            transform: translateY(-12px) scale(0.97);
+            transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+            pointer-events: none;
+        }
+
         .logo {
-            width: 44px;
-            height: 44px;
-            margin: 0 auto 44px;
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 32px;
             position: relative;
-            border: 2.5px solid rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.85);
             transform: rotate(45deg);
-            border-radius: 8px;
-            animation: logoFloat 4s ease-in-out infinite, logoGlow 2.4s ease-in-out infinite alternate;
+            border-radius: 10px;
             transition: transform 0.7s var(--ease-spring);
         }
         .logo::after {
             content: '';
             position: absolute;
             top: 50%; left: 50%;
-            width: 16px; height: 16px;
-            border: 2px solid rgba(255, 255, 255, 0.9);
+            width: 14px; height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.85);
             border-radius: 4px;
             transform: translate(-50%, -50%);
-            animation: innerPulse 2s ease-in-out infinite;
         }
-        .logo.spin { transform: rotate(405deg) scale(1.18); }
+        .logo.spin { transform: rotate(405deg) scale(1.15); }
 
-        @keyframes logoFloat {
-            0%, 100% { transform: rotate(45deg) translateY(0); }
-            50%      { transform: rotate(45deg) translateY(-10px); }
-        }
-        @keyframes logoGlow {
-            0%   { box-shadow: 0 0 0 rgba(124, 108, 255, 0); }
-            100% { box-shadow: 0 0 28px rgba(124, 108, 255, 0.55); }
-        }
-        @keyframes innerPulse {
-            0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
-            50%      { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
-        }
-
-        /* ===== FORM CARD ===== */
-        .auth-card {
+        .card {
             background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 34px 30px 30px;
-            backdrop-filter: blur(18px) saturate(140%);
-            -webkit-backdrop-filter: blur(18px) saturate(140%);
-            box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-            animation: fadeUp var(--dur-slow) var(--ease-out) 0.1s both;
-            transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+            border: 1px solid var(--line);
+            border-radius: var(--r-lg);
+            padding: 32px 28px 26px;
+            box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.04);
         }
 
-        .auth-card.hidden {
-            opacity: 0;
-            transform: translateY(-16px) scale(0.97);
-            pointer-events: none;
+        .card-head {
+            text-align: center;
+            margin-bottom: 28px;
         }
 
         .title {
-            text-align: center;
-            font-size: 22px;
+            font-size: 19px;
             font-weight: 700;
             letter-spacing: 2.5px;
             margin-bottom: 6px;
             background: var(--grad-text);
-            background-size: 200% auto;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: gradientShift 5s linear infinite;
-        }
-
-        @keyframes gradientShift {
-            0%   { background-position: 0% center; }
-            100% { background-position: 200% center; }
         }
 
         .subtitle {
-            text-align: center;
             font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 28px;
-            letter-spacing: 0.4px;
+            color: var(--text-3);
+            letter-spacing: 0.2px;
         }
 
-        /* ===== INPUTS ===== */
+        /* ============================================================
+           FIELDS
+           ============================================================ */
         .field {
             position: relative;
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 6px 4px 12px;
-            margin-bottom: 22px;
-            border-bottom: 1.5px solid rgba(255, 255, 255, 0.18);
-            transition: border-color var(--dur-fast), transform var(--dur-fast);
-        }
-
-        .field:focus-within {
-            border-color: transparent;
-            transform: translateY(-2px);
+            padding: 11px 4px 13px;
+            margin-bottom: 18px;
+            border-bottom: 1.5px solid var(--line-strong);
+            transition: border-color var(--t-fast) var(--ease);
         }
 
         .field::after {
             content: '';
             position: absolute;
-            bottom: -1.5px;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: var(--grad-accent);
+            bottom: -1.5px; left: 50%;
+            width: 0; height: 2px;
+            background: var(--grad);
             border-radius: 2px;
-            transition: width 0.45s var(--ease-out), left 0.45s var(--ease-out);
+            transition: width 0.4s var(--ease), left 0.4s var(--ease);
         }
 
         .field:focus-within::after { width: 100%; left: 0; }
 
         .field-icon {
-            flex: 0 0 22px;
-            width: 22px; height: 22px;
+            flex: 0 0 20px;
+            width: 20px; height: 20px;
             fill: none;
-            stroke: var(--text-muted);
+            stroke: var(--text-3);
             stroke-width: 1.8;
             stroke-linecap: round;
             stroke-linejoin: round;
-            transition: stroke var(--dur-fast), transform var(--dur-fast);
+            transition: stroke var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
         }
 
         .field:focus-within .field-icon {
             stroke: var(--accent);
-            transform: scale(1.12);
+            transform: scale(1.08);
         }
 
         .field input {
@@ -328,270 +270,243 @@
             border: none;
             outline: none;
             color: var(--text);
-            font-family: var(--font-sans);
+            font-family: var(--sans);
             font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 0.6px;
-            text-align: center;
+            font-weight: 500;
+            letter-spacing: 0.3px;
         }
 
         .field input::placeholder {
-            color: var(--text-faint);
-            font-weight: 500;
-            transition: opacity var(--dur-fast);
+            color: var(--text-3);
+            transition: opacity var(--t-fast);
         }
 
-        .field input:focus::placeholder { opacity: 0.35; }
+        .field input:focus::placeholder { opacity: 0.4; }
 
-        /* ===== BUTTON ===== */
+        /* ============================================================
+           BUTTON
+           ============================================================ */
         .btn {
             position: relative;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
             width: 100%;
-            padding: 13px 22px;
-            margin-top: 8px;
+            padding: 13px 20px;
+            margin-top: 6px;
             border: none;
-            border-radius: var(--radius-sm);
-            background: var(--grad-accent);
-            background-size: 200% auto;
+            border-radius: var(--r-sm);
+            background: var(--grad);
             color: #fff;
-            font-family: var(--font-sans);
+            font-family: var(--sans);
             font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 1.2px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
             cursor: pointer;
             overflow: hidden;
-            box-shadow: var(--shadow-md), 0 0 0 rgba(124, 108, 255, 0);
+            box-shadow: 0 4px 16px rgba(139, 125, 255, 0.25);
             transition:
-                background-position 0.5s var(--ease-out),
-                transform 0.2s var(--ease-out),
-                box-shadow 0.3s var(--ease-out);
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -120%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
-            transition: left 0.6s var(--ease-out);
+                transform var(--t-fast) var(--ease),
+                box-shadow var(--t-mid) var(--ease),
+                filter var(--t-fast) var(--ease);
         }
 
         .btn:hover {
-            background-position: right center;
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(139, 125, 255, 0.38);
+            filter: brightness(1.06);
         }
-        .btn:hover::before { left: 120%; }
-        .btn:active { transform: translateY(0) scale(0.97); }
-
+        .btn:active {
+            transform: translateY(0) scale(0.985);
+            box-shadow: 0 2px 10px rgba(139, 125, 255, 0.25);
+        }
         .btn:focus-visible {
             outline: 2px solid var(--accent-2);
             outline-offset: 3px;
         }
 
-        .btn.loading { pointer-events: none; opacity: 0.85; }
+        .btn.loading { pointer-events: none; }
         .btn.loading .btn-label { opacity: 0; }
         .btn.loading::after {
             content: '';
             position: absolute;
             top: 50%; left: 50%;
-            width: 18px; height: 18px;
-            margin: -9px 0 0 -9px;
+            width: 16px; height: 16px;
+            margin: -8px 0 0 -8px;
             border: 2px solid rgba(255, 255, 255, 0.3);
             border-top-color: #fff;
             border-radius: 50%;
-            animation: spin 0.8s linear infinite;
+            animation: spin 0.7s linear infinite;
         }
 
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* ===== MESSAGE ===== */
+        /* ============================================================
+           MESSAGE
+           ============================================================ */
         .message {
-            min-height: 20px;
-            margin: 14px 0 4px;
+            min-height: 18px;
+            margin: 12px 0 2px;
             text-align: center;
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 12.5px;
+            font-weight: 500;
             color: var(--danger);
             opacity: 0;
-            transform: translateY(6px);
-            transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+            transform: translateY(4px);
+            transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
         }
         .message.show { opacity: 1; transform: translateY(0); }
         .message.success { color: var(--success); }
 
-        /* ===== SWITCH ===== */
+        /* ============================================================
+           SWITCH
+           ============================================================ */
         .switch-row {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 18px;
         }
 
         .switch-btn {
             background: none;
             border: none;
-            color: var(--text-muted);
-            font-family: var(--font-sans);
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.6px;
+            color: var(--text-3);
+            font-family: var(--sans);
+            font-size: 12.5px;
+            font-weight: 500;
             cursor: pointer;
             padding: 6px 10px;
-            border-radius: var(--radius-sm);
-            position: relative;
-            transition: color var(--dur-fast), letter-spacing var(--dur-fast);
+            border-radius: var(--r-sm);
+            transition: color var(--t-fast) var(--ease);
         }
 
-        .switch-btn::after {
-            content: '';
-            position: absolute;
-            bottom: 2px; left: 50%;
-            width: 0; height: 1.5px;
-            background: var(--accent);
-            border-radius: 2px;
-            transition: width 0.35s var(--ease-out), left 0.35s var(--ease-out);
-        }
-
-        .switch-btn:hover { color: var(--text); letter-spacing: 1.2px; }
-        .switch-btn:hover::after { width: 70%; left: 15%; }
-
+        .switch-btn:hover { color: var(--text); }
         .switch-btn:focus-visible {
             outline: 2px solid var(--accent-2);
-            outline-offset: 3px;
+            outline-offset: 2px;
         }
 
-        /* ===== DASHBOARD ===== */
+        /* ============================================================
+           DASHBOARD
+           ============================================================ */
         .dashboard {
             display: none;
             width: 100%;
-            max-width: 500px;
+            max-width: 440px;
             text-align: center;
-            padding: 44px 38px;
-            background: var(--surface-strong);
-            border: 1px solid var(--border-strong);
-            border-radius: var(--radius-lg);
-            backdrop-filter: blur(20px) saturate(150%);
-            -webkit-backdrop-filter: blur(20px) saturate(150%);
-            box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            padding: 40px 32px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--r-lg);
+            box-shadow: var(--shadow-lg);
         }
 
-        .dashboard.show { animation: fadeUp 0.6s var(--ease-out) both; }
+        .dashboard.show { animation: enter 0.6s var(--ease) both; }
 
-        .status-pill {
+        .pill {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 7px 16px;
-            margin-bottom: 22px;
-            border-radius: var(--radius-pill);
-            background: rgba(74, 201, 139, 0.14);
-            border: 1px solid rgba(74, 201, 139, 0.35);
+            gap: 7px;
+            padding: 6px 14px;
+            margin-bottom: 20px;
+            border-radius: var(--r-pill);
+            background: rgba(79, 209, 154, 0.10);
+            border: 1px solid rgba(79, 209, 154, 0.25);
             color: var(--success);
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1.8px;
-            animation: statusPulse 2.2s ease-in-out infinite;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
         }
-
-        .status-pill::before {
+        .pill::before {
             content: '';
-            width: 7px; height: 7px;
+            width: 6px; height: 6px;
             border-radius: 50%;
             background: var(--success);
-            box-shadow: 0 0 10px var(--success);
-        }
-
-        @keyframes statusPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(74, 201, 139, 0.35); }
-            50%      { box-shadow: 0 0 0 10px rgba(74, 201, 139, 0); }
+            box-shadow: 0 0 8px var(--success);
         }
 
         .dashboard h1 {
-            font-size: 30px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            margin-bottom: 8px;
             background: var(--grad-text);
-            background-size: 200% auto;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: gradientShift 6s linear infinite;
         }
 
         .dashboard p {
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-bottom: 28px;
+            color: var(--text-2);
+            font-size: 13.5px;
+            margin-bottom: 24px;
         }
-
-        .dashboard .btn { margin-top: 0; }
-        .dashboard .btn + .btn { margin-top: 12px; }
 
         .btn-ghost {
             background: transparent;
-            border: 1px solid var(--border-strong);
+            border: 1px solid var(--line-strong);
             color: var(--text);
             box-shadow: none;
         }
         .btn-ghost:hover {
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.05);
             box-shadow: none;
+            filter: none;
         }
 
         .admin-link {
             display: inline-block;
             margin-top: 18px;
             color: var(--accent-2);
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 12.5px;
+            font-weight: 500;
             text-decoration: none;
-            transition: color var(--dur-fast), letter-spacing var(--dur-fast);
+            transition: color var(--t-fast) var(--ease);
         }
-        .admin-link:hover { color: var(--accent-3); letter-spacing: 1px; }
+        .admin-link:hover { color: var(--accent); }
         .admin-link:focus-visible {
             outline: 2px solid var(--accent-2);
             outline-offset: 3px;
             border-radius: 4px;
         }
 
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 480px) {
-            .auth-card { padding: 28px 20px 24px; }
-            .logo { margin-bottom: 32px; }
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 440px) {
+            .card { padding: 26px 20px 22px; }
             .dashboard { padding: 32px 22px; }
-            .dashboard h1 { font-size: 24px; }
+            .dashboard h1 { font-size: 22px; }
         }
 
-        /* ===== REDUCED MOTION ===== */
+        /* ============================================================
+           REDUCED MOTION
+           ============================================================ */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.001ms !important;
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.001ms !important;
             }
+            .glow { animation: none; }
         }
     </style>
 </head>
 <body>
 
-    <div class="sky"></div>
-    <div class="stars" id="stars"></div>
-    <div class="nebulas" id="nebulas"></div>
-    <div class="auroras" id="auroras"></div>
-    <div class="shooting-stars" id="shooting-stars"></div>
-    <div class="trees" id="trees"></div>
+    <div class="bg"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
 
     <main class="stage">
-        <!-- AUTH VIEW -->
-        <section class="auth-shell" id="auth-container">
+        <!-- AUTH -->
+        <section class="auth-wrap" id="auth-container">
             <div class="logo" id="logo" aria-hidden="true"></div>
 
-            <div class="auth-card">
-                <h1 class="title" id="form-title">LOGIN</h1>
-                <p class="subtitle" id="form-subtitle">Enter your key to continue</p>
+            <div class="card">
+                <div class="card-head">
+                    <h1 class="title" id="form-title">LOGIN</h1>
+                    <p class="subtitle" id="form-subtitle">Enter your credentials to continue</p>
+                </div>
 
                 <form id="auth-form" novalidate>
                     <label class="field">
@@ -633,9 +548,9 @@
             </div>
         </section>
 
-        <!-- DASHBOARD VIEW -->
+        <!-- DASHBOARD -->
         <section class="dashboard" id="dashboard" aria-hidden="true">
-            <div class="status-pill">ACCESS GRANTED</div>
+            <div class="pill">ACCESS GRANTED</div>
             <h1 id="welcome-text">Welcome!</h1>
             <p>You have successfully authenticated with your key.</p>
             <button class="btn btn-ghost" id="logout-btn">
@@ -646,85 +561,8 @@
     </main>
 
     <script>
-        /* ===== BACKGROUND GENERATION ===== */
-        const starsContainer = document.getElementById('stars');
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        for (let i = 0; i < 460; i++) {
-            const star = document.createElement('div');
-            star.classList.add('star');
-            const size = Math.random() < 0.93 ? 1 : 2;
-            star.style.width = `${size}px`;
-            star.style.height = `${size}px`;
-            star.style.left = `${Math.random() * 100}%`;
-            star.style.top = `${Math.random() * 92}%`;
-            star.style.setProperty('--tw', `${Math.random() * 3 + 2}s`);
-            star.style.setProperty('--td', `${Math.random() * 4}s`);
-            starsContainer.appendChild(star);
-        }
-
-        const nebulaContainer = document.getElementById('nebulas');
-        for (let i = 0; i < 10; i++) {
-            const neb = document.createElement('div');
-            neb.classList.add('nebula');
-            const size = Math.random() * 220 + 120;
-            neb.style.width = `${size}px`;
-            neb.style.height = `${size * 0.7}px`;
-            neb.style.left = `${Math.random() * 100}%`;
-            neb.style.top = `${Math.random() * 85}%`;
-            neb.style.setProperty('--nd', `${Math.random() * 12 + 12}s`);
-            neb.style.setProperty('--ndelay', `${Math.random() * 6}s`);
-            nebulaContainer.appendChild(neb);
-        }
-
-        const auroraContainer = document.getElementById('auroras');
-        for (let i = 0; i < 3; i++) {
-            const aur = document.createElement('div');
-            aur.classList.add('aurora-ribbon');
-            aur.style.top = `${18 + i * 22}%`;
-            aur.style.setProperty('--ad', `${Math.random() * 12 + 12}s`);
-            aur.style.setProperty('--adelay', `${Math.random() * 4}s`);
-            auroraContainer.appendChild(aur);
-        }
-
-        const shootingContainer = document.getElementById('shooting-stars');
-        function spawnShootingStar() {
-            const s = document.createElement('div');
-            s.classList.add('shooting-star');
-            s.style.left = `${Math.random() * 65}%`;
-            s.style.top = `${Math.random() * 35}%`;
-            s.style.setProperty('--sd', `${Math.random() * 1.4 + 1.6}s`);
-            shootingContainer.appendChild(s);
-            setTimeout(() => s.remove(), 3200);
-        }
-        if (!reducedMotion) {
-            setInterval(spawnShootingStar, 3800);
-            spawnShootingStar();
-        }
-
-        const treesContainer = document.getElementById('trees');
-        const treeData = [
-            { left: 2, h: 45, w: 8 },  { left: 10, h: 56, w: 10 },
-            { left: 19, h: 50, w: 9 }, { left: 27, h: 40, w: 7 },
-            { left: 35, h: 34, w: 6 }, { left: 44, h: 29, w: 5 },
-            { left: 54, h: 33, w: 6 }, { left: 63, h: 38, w: 7 },
-            { left: 72, h: 49, w: 9 }, { left: 82, h: 64, w: 12 },
-            { left: 92, h: 72, w: 13 }
-        ];
-        treeData.forEach((t, i) => {
-            const tree = document.createElement('div');
-            tree.classList.add('tree');
-            tree.style.left = `${t.left}%`;
-            tree.style.height = `${t.h}%`;
-            tree.style.width = `${t.w}%`;
-            tree.style.setProperty('--ts', `${Math.random() * 5 + 6}s`);
-            tree.style.setProperty('--tdelay', `${i * 0.25}s`);
-            treesContainer.appendChild(tree);
-        });
-
-        /* ===== AUTH LOGIC (preserved) ===== */
+        /* ===== ELEMENTS ===== */
         const authContainer = document.getElementById('auth-container');
-        const authCard = authContainer.querySelector('.auth-card');
         const dashboard = document.getElementById('dashboard');
         const authForm = document.getElementById('auth-form');
         const usernameInput = document.getElementById('username');
@@ -743,6 +581,7 @@
 
         let isSignup = false;
 
+        /* ===== INIT STORAGE (preserved) ===== */
         if (!localStorage.getItem('aurora_users')) {
             localStorage.setItem('aurora_users', JSON.stringify({}));
         }
@@ -756,8 +595,7 @@
         }
 
         if (localStorage.getItem('aurora_logged_in') === 'true') {
-            const currentUser = localStorage.getItem('aurora_current_user');
-            showDashboard(currentUser, true);
+            showDashboard(localStorage.getItem('aurora_current_user'), true);
         }
 
         function getUsers() { return JSON.parse(localStorage.getItem('aurora_users') || '{}'); }
@@ -769,30 +607,32 @@
             messageEl.textContent = msg;
             messageEl.classList.toggle('success', success);
             messageEl.classList.add('show');
-            if (success) {
-                setTimeout(() => messageEl.classList.remove('show'), 2200);
-            }
+            if (success) setTimeout(() => messageEl.classList.remove('show'), 2000);
         }
 
+        /* ===== MODE SWITCH ===== */
         switchModeBtn.addEventListener('click', () => {
             isSignup = !isSignup;
-            authCard.classList.add('hidden');
+            authContainer.classList.add('leaving');
             logo.classList.add('spin');
             setTimeout(() => logo.classList.remove('spin'), 700);
 
             setTimeout(() => {
                 signupExtra.style.display = isSignup ? 'block' : 'none';
                 submitLabel.textContent = isSignup ? 'Create Account' : 'Login';
-                switchModeBtn.textContent = isSignup ? 'Already have an account? Login' : 'Need an account? Sign Up';
+                switchModeBtn.textContent = isSignup
+                    ? 'Already have an account? Login'
+                    : 'Need an account? Sign Up';
                 formTitle.textContent = isSignup ? 'SIGN UP' : 'LOGIN';
                 formSubtitle.textContent = isSignup
-                    ? 'Create an account with an admin key'
-                    : 'Enter your key to continue';
+                    ? 'Create an account using an admin key'
+                    : 'Enter your credentials to continue';
                 messageEl.classList.remove('show');
-                authCard.classList.remove('hidden');
-            }, 320);
+                authContainer.classList.remove('leaving');
+            }, 280);
         });
 
+        /* ===== SUBMIT (preserved logic) ===== */
         authForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const username = usernameInput.value.trim();
@@ -825,7 +665,7 @@
                     localStorage.setItem('aurora_logged_in', 'true');
                     localStorage.setItem('aurora_current_user', username);
                     showDashboard(username);
-                }, 850);
+                }, 800);
             } else {
                 if (!users[username]) { showMessage('User not found. Please sign up.'); return; }
                 if (users[username].key !== key) { showMessage('Invalid key.'); return; }
@@ -836,42 +676,40 @@
                     localStorage.setItem('aurora_logged_in', 'true');
                     localStorage.setItem('aurora_current_user', username);
                     showDashboard(username);
-                }, 650);
+                }, 600);
             }
         });
 
+        /* ===== DASHBOARD ===== */
         function showDashboard(username, instant = false) {
-            const transition = () => {
-                authContainer.classList.add('hidden');
-                authContainer.style.transform = 'translateY(-16px) scale(0.97)';
-                authContainer.style.opacity = '0';
+            const run = () => {
+                authContainer.classList.add('leaving');
                 setTimeout(() => {
                     authContainer.style.display = 'none';
                     dashboard.style.display = 'block';
                     dashboard.classList.add('show');
                     dashboard.setAttribute('aria-hidden', 'false');
                     welcomeText.textContent = `Welcome, ${username}!`;
-                }, 350);
+                }, 300);
             };
-            if (instant) transition();
-            else transition();
+            run();
         }
 
         logoutBtn.addEventListener('click', () => {
-            dashboard.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+            dashboard.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
             dashboard.style.opacity = '0';
-            dashboard.style.transform = 'scale(0.95)';
+            dashboard.style.transform = 'scale(0.96)';
             setTimeout(() => {
                 localStorage.setItem('aurora_logged_in', 'false');
                 localStorage.removeItem('aurora_current_user');
                 dashboard.style.display = 'none';
-                dashboard.style.opacity = '1';
-                dashboard.style.transform = 'scale(1)';
+                dashboard.style.opacity = '';
+                dashboard.style.transform = '';
                 dashboard.classList.remove('show');
+                dashboard.setAttribute('aria-hidden', 'true');
+
                 authContainer.style.display = '';
-                authContainer.style.transform = '';
-                authContainer.style.opacity = '';
-                authContainer.classList.remove('hidden');
+                authContainer.classList.remove('leaving');
                 messageEl.classList.remove('show');
                 usernameInput.value = '';
                 keyInput.value = '';
@@ -881,8 +719,8 @@
                 submitLabel.textContent = 'Login';
                 switchModeBtn.textContent = 'Need an account? Sign Up';
                 formTitle.textContent = 'LOGIN';
-                formSubtitle.textContent = 'Enter your key to continue';
-            }, 380);
+                formSubtitle.textContent = 'Enter your credentials to continue';
+            }, 280);
         });
     </script>
 </body>
